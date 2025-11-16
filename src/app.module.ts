@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { CategoriaModule } from './categoria/categoria.module';
 import { ProductoModule } from './producto/producto.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { Producto } from './producto/entities/producto.entity';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       username: 'postgres',
       password: 'postgresql',
       database: 'bd_nodenest_productos',
+      entities: [Producto],
       autoLoadEntities: true,
       synchronize: true
     }),
